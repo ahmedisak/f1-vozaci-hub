@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Vozači — Arhiva sezona i šampioni</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Formula 1 Arhiva</p>
+      <h1>Vozači Formule 1 kroz historiju</h1>
+      <p class="subtitle">Pregled po sezonama, lista šampiona i priče iz baze podataka.</p>
+    </div>
+    <nav class="nav-links" aria-label="Glavna navigacija">
+      <a href="#sezone">Sezone</a>
+      <a href="#sampioni">Šampioni</a>
+      <a href="#price" class="radovi">Priče</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Sekcija 1: Sezone i postave vozača (data.js + app.js) -->
+    <section id="sezone" class="panel" aria-labelledby="sezone-naslov">
+      <div class="panel-head">
+        <div>
+          <h2 id="sezone-naslov">Raspored vozača po godinama</h2>
+          <p class="muted">Odaberi sezonu da vidiš ko je vozio u šampionatu.</p>
+        </div>
+        <div class="controls">
+          <label for="godina-select" class="sr-only">Sezona</label>
+          <select id="godina-select"></select>
+          <input id="pretraga-vozaca" type="search" placeholder="Pretraži vozača ili tim..." />
+        </div>
+      </div>
+
+      <p id="sezona-rezime" class="status-text" role="status">Učitavanje...</p>
+      <div id="vozaci-grid" class="grid"></div>
+    </section>
+
+    <!-- Sekcija 2: Poseban odjeljak za šampione -->
+    <section id="sampioni" class="panel" aria-labelledby="sampioni-naslov">
+      <div class="panel-head">
+        <div>
+          <h2 id="sampioni-naslov">Svjetski šampioni</h2>
+          <p class="muted">Odabrani prvaci i kratki fokus na njihovu eru.</p>
+        </div>
+      </div>
+      <div id="sampioni-lista" class="champions-list"></div>
+    </section>
+
+    <!-- Sekcija 3: Priče šampiona iz Supabase baze (šablon sa str. 9-10) -->
+    <section id="price" class="panel radovi" aria-labelledby="price-naslov">
+      <h2 id="price-naslov">Priče šampiona (Supabase)</h2>
+      <p id="objave-status" role="status">Učitavanje...</p>
+      <div id="objave-lista"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>F1 Vozači Hub • HTML, CSS, JS, GitHub, Vercel i Supabase</p>
+  </footer>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/objave.js" defer></script>
+</body>
+</html>
